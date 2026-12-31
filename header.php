@@ -23,7 +23,7 @@ $theme = get_user_meta( get_current_user_id(), 'theme', true ) ?? 'system' ?: 's
 $theme = $_POST['theme'] ?? $theme;
 
 ?><!DOCTYPE html>
-<html <?php language_attributes(); ?> class="<?php echo $theme; ?>-theme">
+<html <?php language_attributes(); ?> class="<?php echo esc_html($theme); ?>-theme">
 <!-- Script to always set the correct theme -->
 <script>
 let query = window.matchMedia("(prefers-color-scheme: dark)");
