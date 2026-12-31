@@ -415,25 +415,65 @@ function mtl_proposal_form_output( $atts ){
 			}
 			elseif(isset($_POST['delete-draft'])) {
 				$delete_id = intval($_POST['delete_id']);
-				$output = '<div class="success-message-block">'."\r\n";
-				$output .= '<strong>'.sprintf(esc_html__('Are your sure you want to delete the draft of your proposal "%s"? There is no going back.','my-transit-lines'),get_the_title($delete_id)).'</strong><br />'."\r\n";
-				$output .= '<br /><form id="delete_post" name="delete_post" method="post" action="" enctype="multipart/form-data"><input type="hidden" name="deleteid" value="'.$delete_id.'" /><input type="submit" name="really-delete-draft" value="'.esc_html__('Yes, definetily delete this draft','my-transit-lines').'"></form><br />';
-				$output .= '<br /><a href="'.add_query_arg('edit_proposal',$delete_id,$addpost_page_link).'">'.esc_html__('No, I do not want to delete the draft','my-transit-lines').'</a><br />';
-				$output .= '</div>'."\r\n";
-				return $output;
+				$delete_post = get_post($delete_id);
+
+				if(in_array($delete_post->post_status, ['draft', 'pending'], true) && wp_get_current_user()->ID == $delete_post->post_author) {
+					return
+					'<div class="success-message-block">
+						<strong>'.
+							sprintf(esc_html__('Are your sure you want to delete the draft of your proposal "%s"? There is no going back.','my-transit-lines'),get_the_title($delete_id)).
+						'</strong>
+						<br />
+						<br />
+						<form id="delete_post" name="delete_post" method="post" action="" enctype="multipart/form-data">
+							<input type="hidden" name="deleteid" value="'.$delete_id.'" />
+							<input type="submit" name="really-delete-draft" value="'.esc_html__('Yes, definitely delete this draft','my-transit-lines').'">'.
+							wp_nonce_field('mtl_really_delete_draft_'.$delete_id, 'mtl-really-delete-draft-nonce', true, false).
+						'</form>
+						<br />
+						<br />
+						<a href="'.add_query_arg('edit_proposal',$delete_id,$addpost_page_link).'">'.
+							esc_html__('No, I do not want to delete the draft','my-transit-lines').
+						'</a>
+						<br />
+					</div>';
+				} else {
+					return
+					'<div class="error-message-block">
+						<p>'.
+							esc_html__('Couldn\'t delete the proposal:','my-transit-lines').' '.__('Permission denied. Only the author can delete their own drafts!', 'my-transit-lines').
+						'</p>
+					</div>';
+				}
 			}
 			elseif(isset($_POST['really-delete-draft'])) {
 				$delete_id = intval($_POST['deleteid']);
 				$delete_post = get_post($delete_id);
 				if(in_array($delete_post->post_status, ['draft', 'pending'], true) && wp_get_current_user()->ID == $delete_post->post_author) {
+					if ( wp_verify_nonce( $_POST['mtl-really-delete-draft-nonce'] ?? '', 'mtl_really_delete_draft_'.$delete_id) ) {
 					wp_delete_post($delete_id);
-					$output = '<div class="success-message-block">'."\r\n";
-					$output .= '<strong>'.esc_html__('Draft successfully deleted!','my-transit-lines').'</strong><br />'."\r\n";
-					$output .= '</div>'."\r\n";
-					return $output;
+					return
+					'<div class="success-message-block">
+						<strong>'.
+							esc_html__('Draft successfully deleted!','my-transit-lines').
+						'</strong>
+						<br />
+					</div>';
+					} else {
+						return
+						'<div class="error-message-block">
+							<p>'.
+								esc_html__('Couldn\'t delete the proposal:','my-transit-lines').' '.__('Session expired. Please try again!', 'my-transit-lines').
+							'</p>
+						</div>';
+					}
 				} else {
-					$output = '<div class="error-message-block"><p>'.esc_html__('Couldn\'t delete the proposal. Is it a draft and are you logged in and the author?','my-transit-lines').'</p></div>';
-					return $output;
+					return
+					'<div class="error-message-block">
+						<p>'.
+							esc_html__('Couldn\'t delete the proposal:','my-transit-lines').' '.__('Permission denied. Only the author can delete their own drafts!', 'my-transit-lines').
+						'</p>
+					</div>';
 				};
 			}
 		}		
