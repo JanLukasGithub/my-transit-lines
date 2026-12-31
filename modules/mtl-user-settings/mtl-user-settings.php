@@ -70,14 +70,24 @@ function mtl_user_settings_output( $atts ) {
 
 	$submit_message = '';
 	if ( !empty( $_POST ) ) {
-		$result = mtl_user_settings_post( $atts );
-
-		$submit_message = 
-		'<ul id="user-settings-form-success">
-			<li>'.
-				__('Your changes were saved successfully!','my-transit-lines').
-			'</li>
-		</ul>';
+		if ( wp_verify_nonce( $_POST['mtl-user-settings-form-nonce'] ?? '', 'mtl_user_settings_form' ) ) {
+        	
+			mtl_user_settings_post( $atts );
+        	
+			$submit_message = 
+			'<ul id="user-settings-form-success">
+				<li>'.
+					__('Your changes were saved successfully!','my-transit-lines').
+				'</li>
+			</ul>';
+		} else {
+			$submit_message =
+			'<ul id="user-settings-form-failure">
+				<li>'.
+					__('Failed to save your changes:', 'my-transit-lines').' '.__('Session expired. Please try again!', 'my-transit-lines').
+				'</li>
+			</ul>';
+		}
 	}
 
 	global $user_login;
@@ -191,10 +201,15 @@ function mtl_user_settings_output( $atts ) {
 
 		<p class="aligncenter">
 			<input type="submit" value="'.__('Save changes','my-transit-lines').'">
-		</p>
-	</form>';
+		</p>'
+	.wp_nonce_field( 'mtl_user_settings_form', 'mtl-user-settings-form-nonce', true, false )
+	.'</form>';
 }
 add_shortcode( 'mtl-user-settings', 'mtl_user_settings_output' );
+
+function mtl_user_settings_sanitize_post() {
+	$_POST['theme'] = in_array( $_POST['theme'], ['system', 'dark', 'light'] ) ? $_POST['theme'] : 'system';
+}
 
 /**
  * Updates the user meta according to the $_POST and $atts variables
@@ -202,6 +217,8 @@ add_shortcode( 'mtl-user-settings', 'mtl_user_settings_output' );
  * Returns an associative array of which updates were successful or not, in the form of meta_key => bool
  */
 function mtl_user_settings_post( $atts ) {
+	mtl_user_settings_sanitize_post();
+
 	update_user_meta( get_current_user_id(), 'enable-contact-button', isset( $_POST['enable-contact-button'] ) );
-	update_user_meta( get_current_user_id(), 'theme', $_POST['theme'] ?? 'system' );
+	update_user_meta( get_current_user_id(), 'theme', $_POST['theme'] );
 }
