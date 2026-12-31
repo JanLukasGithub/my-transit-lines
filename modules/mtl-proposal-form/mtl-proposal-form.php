@@ -97,7 +97,7 @@ function mtl_proposal_form_output( $atts ){
 				$post_content = wp_kses_post($_POST['description']);
 				$post_content = str_ireplace($remove_links, $url, $post_content);
 				$post_content = str_ireplace(["\"".$url, " ".$url, "http://".$url, "<p>".$url], ["\"https://".$url, " https://".$url, "https://".$url, "<p>https://".$url], $post_content);
-				$post_content = custom_trim($post_content, array_merge(CUSTOM_TRIM_DEFAULT_REMOVE, ["&nbsp;", "<p></p>", "<p>&nbsp;</p>"]));
+				$post_content = custom_trim($post_content, array_merge(CUSTOM_TRIM_DEFAULT_REMOVE, ["&nbsp;", "<p></p>", "<p>&nbsp;</p>", "<div></div>"]));
 			}
 			
 			if (!isset($post_content) || strlen($post_content) < 3) $err['description'] = true;
@@ -168,10 +168,10 @@ function mtl_proposal_form_output( $atts ){
 
 					// update/add all other needed post meta
 					update_post_meta($current_post_id, 'mtl-meta-revision', $meta_revision + 1);
-					update_post_meta($current_post_id, 'mtl-count-stations', $_POST['mtl-count-stations']);
-					update_post_meta($current_post_id, 'mtl-line-length', $_POST['mtl-line-length']);
+					update_post_meta($current_post_id, 'mtl-count-stations', intval($_POST['mtl-count-stations']));
+					update_post_meta($current_post_id, 'mtl-line-length', floatval($_POST['mtl-line-length']));
 					update_post_meta($current_post_id, 'mtl-features', $_POST['mtl-features']);
-					update_post_meta($current_post_id, 'mtl-costs', $_POST['mtl-costs']);
+					update_post_meta($current_post_id, 'mtl-costs', floatval($_POST['mtl-costs']));
 				}
 
 				do_action('wp_insert_post', $current_post_id, get_post($current_post_id), true);
@@ -245,7 +245,7 @@ function mtl_proposal_form_output( $atts ){
 			}
 			elseif($err && $_POST['mtl-features']) {
 				$mtl_features = $_POST['mtl-features'];
-				$proposal_data = '{features:"'.$mtl_features.'",category:"'.$_POST['cat'].'",id:0}';
+				$proposal_data = '{features:"'.esc_html($mtl_features).'",category:"'.$_POST['cat'].'",id:0}';
 			}
 
 
@@ -327,19 +327,19 @@ function mtl_proposal_form_output( $atts ){
 							<p style="text-align:left"><small>'.$import_hints.'</small></p>';
 			
 				// hidden input field to save features
-				$output .= '<input type="hidden" id="mtl-features" value="'.$mtl_features.'" name="mtl-features" />'."\r\n";
+				$output .= '<input type="hidden" id="mtl-features" value="'.esc_html($mtl_features).'" name="mtl-features" />'."\r\n";
 			
 				// hidden input field for station count
 				$mtl_count_stations = '';
 				if($editId && !$err) $mtl_count_stations = get_post_meta($editId,'mtl-count-stations',true);
 				elseif($err && $_POST['mtl-count-stations']) $mtl_count_stations = $_POST['mtl-count-stations'];
-				$output .= '<input type="hidden" id="mtl-count-stations" value="'.$mtl_count_stations.'"  name="mtl-count-stations" />'."\r\n";
+				$output .= '<input type="hidden" id="mtl-count-stations" value="'.esc_html($mtl_count_stations).'"  name="mtl-count-stations" />'."\r\n";
 				
 				// hidden input field for line length
 				$mtl_line_length = '';
 				if($editId && !$err) $mtl_line_length = get_post_meta($editId,'mtl-line-length',true);
 				elseif($err && $_POST['mtl-line-length']) $mtl_line_length = $_POST['mtl-line-length'];	
-				$output .= '<input type="hidden" id="mtl-line-length" value="'.$mtl_line_length.'"  name="mtl-line-length" />'."\r\n";
+				$output .= '<input type="hidden" id="mtl-line-length" value="'.esc_html($mtl_line_length).'"  name="mtl-line-length" />'."\r\n";
 
 				// hidden input field for tags
 				$mtl_tags = '';
@@ -352,13 +352,13 @@ function mtl_proposal_form_output( $atts ){
 					}
 				}
 				elseif($err && $_POST['mtl-tags']) $mtl_tags = $_POST['mtl-tags'];
-				$output .= '<input type="hidden" id="mtl-tags" value="'.$mtl_tags.'" name="mtl-tags" />'."\r\n";
+				$output .= '<input type="hidden" id="mtl-tags" value="'.esc_html($mtl_tags).'" name="mtl-tags" />'."\r\n";
 
 				// hidden input field for costs
 				$mtl_costs = '0';
 				if($editId && !$err) $mtl_costs = get_post_meta($editId,'mtl-costs',true);
 				elseif($err && $_POST['mtl-costs']) $mtl_costs = $_POST['mtl-costs'];
-				$output .= '<input type="hidden" id="mtl-costs" value="'.$mtl_costs.'" name="mtl-costs" />'."\r\n";
+				$output .= '<input type="hidden" id="mtl-costs" value="'.esc_html($mtl_costs).'" name="mtl-costs" />'."\r\n";
 			} // end if $postType == 'mtlproposal'
 			
 			// continue form: description textbox, filled with text from post variable, if existing

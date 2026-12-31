@@ -53,7 +53,7 @@ function get_line_length($id) {
 	$lineLength = format_unit_prefix(max(get_post_meta($id,'mtl-line-length',true), 0), false).'m';
 
 	$output  = '<details id="mtl-metadata-line-length">';
-	$output .= '<summary>'.__('Line length', 'my-transit-lines').': '.$lineLength.'</summary>';
+	$output .= '<summary>'.__('Line length', 'my-transit-lines').': '.esc_html($lineLength).'</summary>';
 	$output .= '<div></div>';
 	$output .= '</details>';
 
@@ -64,7 +64,7 @@ function get_count_stations($id) {
 	$countStations = max(get_post_meta($id,'mtl-count-stations',true), 0);
 
 	$output  = '<details id="mtl-metadata-count-stations">';
-	$output .= '<summary>'.__('Station count', 'my-transit-lines').': '.$countStations.'</summary>';
+	$output .= '<summary>'.__('Station count', 'my-transit-lines').': '.esc_html($countStations).'</summary>';
 	$output .= '<div></div>';
 	$output .= '</details>';
 
@@ -87,7 +87,7 @@ function get_cost($id) {
 	$costs = format_unit_prefix(max(get_post_meta($id,'mtl-costs',true), 0) * 1E6, true).get_option('mtl-option-name3')['mtl-currency-symbol'];
 
 	$output  = '<details id="mtl-metadata-costs">';
-	$output .= '<summary>'.__('Costs', 'my-transit-lines').': '.$costs.'</summary>';
+	$output .= '<summary>'.__('Costs', 'my-transit-lines').': '.esc_html($costs).'</summary>';
 	$output .= '<div></div>';
 	$output .= '</details>';
 

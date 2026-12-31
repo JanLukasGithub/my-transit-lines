@@ -93,19 +93,19 @@ function mtl_post_class_meta_box($post) {
 	$output .= '<script type="text/javascript"> $(\'#post\').submit(function() { has_changed = false; }); </script>';
 	
 	// hidden input fields to save feature data
-	$output .= '<input type="hidden" id="mtl-features" value="'.$mtl_features.'" name="mtl-features" />'."\r\n";
+	$output .= '<input type="hidden" id="mtl-features" value="'.esc_html($mtl_features).'" name="mtl-features" />'."\r\n";
 	
 	// hidden input field for station count
 	$mtl_count_stations = get_post_meta($post->ID,'mtl-count-stations',true);
-	$output .= '<input type="hidden" id="mtl-count-stations" value="'.$mtl_count_stations.'"  name="mtl-count-stations" />'."\r\n";
+	$output .= '<input type="hidden" id="mtl-count-stations" value="'.esc_html($mtl_count_stations).'"  name="mtl-count-stations" />'."\r\n";
 	
 	// hidden input field for line length
 	$mtl_line_length = get_post_meta($post->ID,'mtl-line-length',true);
-	$output .= '<input type="hidden" id="mtl-line-length" value="'.$mtl_line_length.'"  name="mtl-line-length" />'."\r\n";
+	$output .= '<input type="hidden" id="mtl-line-length" value="'.esc_html($mtl_line_length).'"  name="mtl-line-length" />'."\r\n";
 
 	// hidden input field for costs
 	$mtl_costs = get_post_meta($post->ID,'mtl-costs',true);
-	$output .= '<input type="hidden" id="mtl-costs" value="'.$mtl_costs.'"  name="mtl-costs" />'."\r\n";
+	$output .= '<input type="hidden" id="mtl-costs" value="'.esc_html($mtl_costs).'"  name="mtl-costs" />'."\r\n";
 	
 	echo $output;
 }

@@ -121,7 +121,10 @@ function get_proposal_data_json($post_id, $revision = -1) {
 	$catid = get_the_category($post_id)[0]->term_id;
 	$status = get_post_status($post_id);
 
-	return '{"id":'.$post_id.',"author":"'.$author.'","title":"'.$title.'","date":"'.$date.'","link":"'.$link.'","category":'.$catid.',"features":"'.$features.'","status":"'.$status.'","revision":"'.$revision.'"}';
+	return wp_json_encode(
+		[ 'id' => $post_id, 'author' => $author, 'title' => $title, 'date' => $date, 'link' => $link, 'category' => $catid, 'features' => $features, 'status' => $status, 'revision' => $revision ],
+		JSON_HEX_TAG | JSON_HEX_AMP
+	);
 }
 
 /**
