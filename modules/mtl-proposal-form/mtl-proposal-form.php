@@ -28,10 +28,6 @@ function mtl_proposal_form_output( $atts ){
 		'standard_zoom' => $mtl_options['mtl-standard-zoom'],
 		'import_hints' => $import_hints,
 	], $atts ) );
-	
-	// get the posttype from url parameter or set to default
-	$postType = 'mtlproposal';
-	if(isset($_GET['posttype'])) $postType = $_GET['posttype'];
 
 	$editId = get_editId();
 	$editType = 'add';
@@ -44,29 +40,28 @@ function mtl_proposal_form_output( $atts ){
 	// only if form allowed
 	if(is_form_allowed() && !isset($_POST['delete-draft']) && !isset($_POST['really-delete-draft'])) {
 
-		// create all necessary strings for this page containing either post type or edit type 
-		$mtl_string['logged-out-notice']['mtlproposal'] = sprintf(__('<strong>Important notice:</strong> You are about to write a proposal without being logged in. You won\'t be able to edit your proposal after publishing. Please <a href="%s">login here</a> to have full access to your proposal after publishing it.','my-transit-lines'),wp_login_url().'?redirect_to='.urlencode(add_query_arg(array('posttype'=>$postType),get_permalink())));
-		$mtl_string['posttype-selector']['mtlproposal'] = __('Add a single proposal','my-transit-lines');
-		$mtl_string['mail-subject']['mtlproposal']['add'] = __('New proposal','my-transit-lines');
-		$mtl_string['mail-subject']['mtlproposal']['update'] = __('Updated proposal','my-transit-lines');
-		$mtl_string['mail-text']['mtlproposal']['add'] = sprintf(__('A new proposal has been added to your site "%s".','my-transit-lines'),get_option('blogname'));
-		$mtl_string['mail-text']['mtlproposal']['update'] = sprintf(__('A proposal has been updated at your site "%s".','my-transit-lines'),get_option('blogname'));
-		$mtl_string['view-text']['mtlproposal'] = __('View proposal','my-transit-lines');
-		$mtl_string['view-here-text']['mtlproposal'] = __('See your proposal here','my-transit-lines');
-		$mtl_string['edit-text']['mtlproposal'] = __('Edit proposal','my-transit-lines');
-		$mtl_string['check-content']['mtlproposal']['add'] = __('The proposal has already been published. Please check if everything\'s alright with it.','my-transit-lines');
-		$mtl_string['check-content']['mtlproposal']['update'] = __('Please have a look at the updated proposal to see if everything\'s alright with it.','my-transit-lines');
-		$mtl_string['success-notice']['mtlproposal']['add'] = __( 'Thank you! Your proposal has been added successfully.', 'my-transit-lines' );
-		$mtl_string['success-notice']['mtlproposal']['update'] = __( 'Thank you! Your proposal has been updated successfully.', 'my-transit-lines' );
-		$mtl_string['success-save-only-notice']['mtlproposal'] = sprintf(__( 'Thank you! Your proposal has saved, but is not visible for the public. You can edit it again via the %1$s"My proposals" menu%2$s.', 'my-transit-lines' ),'<a href="'.get_permalink(pll_get_post($mtl_options['mtl-postlist-page'])).'?mtl-userid='.get_current_user_id().'&show-drafts=true">','</a>');
-		$mtl_string['failure-notice']['mtlproposal']['add'] = __( 'Your proposal couldn\'t be added.', 'my-transit-lines' );
-		$mtl_string['failure-notice']['mtlproposal']['update'] = __( 'Your proposal couldn\'t be updated.', 'my-transit-lines' );
-		$mtl_string['form-title']['mtlproposal'] = __( 'Title of your proposal', 'my-transit-lines' );
-		$mtl_string['form-description']['mtlproposal'] = __( 'Description of your proposal', 'my-transit-lines' );
-		$mtl_string['form-submit']['mtlproposal']['add'] = __( 'Add your proposal', 'my-transit-lines' );
-		$mtl_string['form-submit']['mtlproposal']['update'] = __( 'Update your proposal', 'my-transit-lines' );
-		$mtl_string['form-submit-save-only']['mtlproposal'] = __( 'Save proposal as draft', 'my-transit-lines' );
-		$mtl_string['add-new']['mtlproposal']  = __( 'Add new proposal', 'my-transit-lines' );
+		// create all necessary strings for this page
+		$mtl_string['posttype-selector'] = __('Add a single proposal','my-transit-lines');
+		$mtl_string['mail-subject']['add'] = __('New proposal','my-transit-lines');
+		$mtl_string['mail-subject']['update'] = __('Updated proposal','my-transit-lines');
+		$mtl_string['mail-text']['add'] = sprintf(__('A new proposal has been added to your site "%s".','my-transit-lines'),get_option('blogname'));
+		$mtl_string['mail-text']['update'] = sprintf(__('A proposal has been updated at your site "%s".','my-transit-lines'),get_option('blogname'));
+		$mtl_string['view-text'] = __('View proposal','my-transit-lines');
+		$mtl_string['view-here-text'] = __('See your proposal here','my-transit-lines');
+		$mtl_string['edit-text'] = __('Edit proposal','my-transit-lines');
+		$mtl_string['check-content']['add'] = __('The proposal has already been published. Please check if everything\'s alright with it.','my-transit-lines');
+		$mtl_string['check-content']['update'] = __('Please have a look at the updated proposal to see if everything\'s alright with it.','my-transit-lines');
+		$mtl_string['success-notice']['add'] = __( 'Thank you! Your proposal has been added successfully.', 'my-transit-lines' );
+		$mtl_string['success-notice']['update'] = __( 'Thank you! Your proposal has been updated successfully.', 'my-transit-lines' );
+		$mtl_string['success-save-only-notice'] = sprintf(__( 'Thank you! Your proposal has saved, but is not visible for the public. You can edit it again via the %1$s"My proposals" menu%2$s.', 'my-transit-lines' ),'<a href="'.get_permalink(pll_get_post($mtl_options['mtl-postlist-page'])).'?mtl-userid='.get_current_user_id().'&show-drafts=true">','</a>');
+		$mtl_string['failure-notice']['add'] = __( 'Your proposal couldn\'t be added.', 'my-transit-lines' );
+		$mtl_string['failure-notice']['update'] = __( 'Your proposal couldn\'t be updated.', 'my-transit-lines' );
+		$mtl_string['form-title'] = __( 'Title of your proposal', 'my-transit-lines' );
+		$mtl_string['form-description'] = __( 'Description of your proposal', 'my-transit-lines' );
+		$mtl_string['form-submit']['add'] = __( 'Add your proposal', 'my-transit-lines' );
+		$mtl_string['form-submit']['update'] = __( 'Update your proposal', 'my-transit-lines' );
+		$mtl_string['form-submit-save-only'] = __( 'Save proposal as draft', 'my-transit-lines' );
+		$mtl_string['add-new']  = __( 'Add new proposal', 'my-transit-lines' );
 
 		$output = '';
 		$action = '';
@@ -81,9 +76,7 @@ function mtl_proposal_form_output( $atts ){
 		$status = 'draft';
 		if( 'POST' == $_SERVER['REQUEST_METHOD'] && !empty( $action )) {
 			if (!isset($_POST['title']) || strlen(trim($_POST['title'])) < 3) $err['title'] = true;
-			if ($postType == 'mtlproposal') {
-				if(!isset($_POST['cat'])) $err['cat'] = true;
-			}
+			if (!isset($_POST['cat'])) $err['cat'] = true;
 
 			if (isset($_POST['description'])) {
 				$url = parse_url( get_site_url(), PHP_URL_HOST );
@@ -121,7 +114,7 @@ function mtl_proposal_form_output( $atts ){
 			if(!$err) {
 				// Add the content of the form to $post as an array
 				if($editId) $this_posttype = get_post_type($editId);
-				else $this_posttype = $postType;
+				else $this_posttype = 'mtlproposal';
 
 				$post = array(
 					'ID' => $editId,
@@ -186,23 +179,23 @@ function mtl_proposal_form_output( $atts ){
 				// mail data
 				$to = get_option('admin_email');
 				$headers = 'From: '.get_option('blogname').' <noreply@'.mtl_maildomain().'>' . "\r\n";
-				$subject = '['.get_option('blogname').'] '.$mtl_string['mail-subject'][$postType][$editType];
-				$message = $mtl_string['mail-text'][$postType][$editType]."\r\n\r\n";
+				$subject = '['.get_option('blogname').'] '.$mtl_string['mail-subject'][$editType];
+				$message = $mtl_string['mail-text'][$editType]."\r\n\r\n";
 				$message .= __('Author name','my-transit-lines').': ' . $author_name . "\r\n";
 				$message .= __('Author e-mail','my-transit-lines').': ' . $author_email . "\r\n";
 				$message .= __('Title','my-transit-lines').': ' . $_POST['title'] . "\r\n";
 				$message .= __('Description','my-transit-lines').': ' . $_POST['description'] . "\r\n\r\n";
-				$message .= $mtl_string['view-text'][$postType].':'."\r\n".get_permalink($current_post_id)."\r\n\r\n";
-				$message .= $mtl_string['edit-text'][$postType].':'."\r\n".get_admin_url().'post.php?post='.$current_post_id.'&action=edit'."\r\n\r\n";
-				$message .= $mtl_string['check-content'][$postType][$editType];
+				$message .= $mtl_string['view-text'].':'."\r\n".get_permalink($current_post_id)."\r\n\r\n";
+				$message .= $mtl_string['edit-text'].':'."\r\n".get_admin_url().'post.php?post='.$current_post_id.'&action=edit'."\r\n\r\n";
+				$message .= $mtl_string['check-content'][$editType];
 				
 				wp_mail($to,$subject,$message,$headers);
 				$output .= '<div class="success-message-block">'."\r\n";
 				if(!isset($_POST['submit-save-only'])) {
-					$output .= '<strong>'.$mtl_string['success-notice'][$postType][$editType].'</strong><br />'."\r\n";
-					$output .= '<a href="'.get_permalink($current_post_id).'" title="'.$mtl_string['view-text'][$postType].'">'.$mtl_string['view-here-text'][$postType].'</a>'."\r\n";
+					$output .= '<strong>'.$mtl_string['success-notice'][$editType].'</strong><br />'."\r\n";
+					$output .= '<a href="'.get_permalink($current_post_id).'" title="'.$mtl_string['view-text'].'">'.$mtl_string['view-here-text'].'</a>'."\r\n";
 				} else {
-					$output .= '<strong>'.$mtl_string['success-save-only-notice'][$postType].'</strong><br />'."\r\n";
+					$output .= '<strong>'.$mtl_string['success-save-only-notice'].'</strong><br />'."\r\n";
 				}
 				$output .= '</div>'."\r\n";
 				if($editId) unset($editId);
@@ -213,7 +206,7 @@ function mtl_proposal_form_output( $atts ){
 		
 		if($err) {
 			$output .= '<div class="error-message-block">'."\r\n";
-			$output .= '<strong>'.$mtl_string['failure-notice'][$postType][$editType].'</strong><br />'."\r\n";
+			$output .= '<strong>'.$mtl_string['failure-notice'][$editType].'</strong><br />'."\r\n";
 			$output .= __( 'Please verify the following errors:', 'my-transit-lines' ).'<br />'."\r\n";
 			$output .= '<ul>'."\r\n";
 			if(isset($err['cat'])) $output .= '<li>'.__( 'Please select a category', 'my-transit-lines' ).'</li>'."\r\n";
@@ -227,7 +220,7 @@ function mtl_proposal_form_output( $atts ){
 		
 		if(!$action || $err) {
 			$output .= '<form id="new_post" name="new_post" method="post" action="" enctype="multipart/form-data" onsubmit=" has_changed = false; ">'."\r\n";
-			$output .= '<p class="alignleft"><label for="title"><strong>'.$mtl_string['form-title'][$postType].'</strong><br />'."\r\n";
+			$output .= '<p class="alignleft"><label for="title"><strong>'.$mtl_string['form-title'].'</strong><br />'."\r\n";
 			
 			// input field title with value set to title from post variables, if existing
 			$currentTitle = '';
@@ -273,97 +266,95 @@ function mtl_proposal_form_output( $atts ){
 			if(trim($mtl_options3['mtl-district-source']))
 				$output .= 'var districtSource = \''.str_replace(array("\r", "\n"), "", file_get_contents($mtl_options3['mtl-district-source'])).'\'; </script>'."\r\n";
 		
-			// select transit mode and add map data for post type "mtlproposal"
-			if($postType == 'mtlproposal') {
-				if (count($active_categories) == 1) {
-					$single_category = $active_categories[0];
-					$output .= '<input checked="checked" style="display:none;" class="cat-select" onclick="redraw()" type="radio" name="cat" value="'.$single_category->cat_ID.'" id="cat-'.$single_category->slug.'" />'."\r\n";
-				} else {
-					$output .= '<p class="alignleft"><strong>'.__('Please select a transportation mode','my-transit-lines').'</strong><br /><span id="mtl-category-select" data-mtl-toggle-fullscreen><span class="transport-mode-select">'."\r\n";
+			// select transit mode and add map data
+			if (count($active_categories) == 1) {
+				$single_category = $active_categories[0];
+				$output .= '<input checked="checked" style="display:none;" class="cat-select" onclick="redraw()" type="radio" name="cat" value="'.$single_category->cat_ID.'" id="cat-'.$single_category->slug.'" />'."\r\n";
+			} else {
+				$output .= '<p class="alignleft"><strong>'.__('Please select a transportation mode','my-transit-lines').'</strong><br /><span id="mtl-category-select" data-mtl-toggle-fullscreen><span class="transport-mode-select">'."\r\n";
 
-					$checkedAlready = false;
-					// getting all categories for selected as transit mode categories, set the given category option to checked
-					foreach ($active_categories as $single_category) {
-						$single_catid = $single_category->cat_ID;
-						$single_catname = __($single_category->name, 'my-transit-lines');
-						$single_catslug = $single_category->slug;
+				$checkedAlready = false;
+				// getting all categories for selected as transit mode categories, set the given category option to checked
+				foreach ($active_categories as $single_category) {
+					$single_catid = $single_category->cat_ID;
+					$single_catname = __($single_category->name, 'my-transit-lines');
+					$single_catslug = $single_category->slug;
 
-						$checked = '';
+					$checked = '';
 
-						if (($err && isset($_POST['cat']) && $single_catid == $_POST['cat']) ||
-							(!$err && $editId && $single_catid == $current_category[0]->term_id) ||
-							(str_contains($single_catslug, 'other') && !$checkedAlready)) {
-								$checked = ' checked="checked"';
-								$checkedAlready = true;
-						}
+					if (($err && isset($_POST['cat']) && $single_catid == $_POST['cat']) ||
+						(!$err && $editId && $single_catid == $current_category[0]->term_id) ||
+						(str_contains($single_catslug, 'other') && !$checkedAlready)) {
+							$checked = ' checked="checked"';
+							$checkedAlready = true;
+					}
 
-						$output .= '<label class="mtl-category"><input'.$checked.' class="cat-select" onclick="redraw()" type="radio" name="cat" value="'.$single_catid.'" id="cat-'.$single_catslug.'" /> '.$single_catname.'</label>'."\r\n";
+					$output .= '<label class="mtl-category"><input'.$checked.' class="cat-select" onclick="redraw()" type="radio" name="cat" value="'.$single_catid.'" id="cat-'.$single_catslug.'" /> '.$single_catname.'</label>'."\r\n";
+				}
+			}
+
+			$output .= '</span></span></p>'."\r\n";
+			$output .= '<p class="alignleft no-bottom-margin"><strong>'.__('Please draw the line and/or the stations into the map','my-transit-lines').'</strong></p>'."\r\n";
+			$output .= '<p class="alignleft no-bottom-margin symbol-texts">'.__('Hints for the usage of the respective tool are shown below the map.','my-transit-lines').'</p>'."\r\n";
+			$output .= the_map_output();
+			$output .= mtl_localize_script(true);
+			wp_enqueue_script('mtl-proposal-form', get_template_directory_uri().'/modules/mtl-proposal-form/mtl-proposal-form.js', array('my-transit-lines'), wp_get_theme()->version, true);
+			$output .= '<p class="alignleft"><strong>'.__('Tool usage hints','my-transit-lines').'</strong>: ';
+			$output .= '<span class="mtl-tool-hint none">'.__('Please use the tools at the top left corner of the map.<br /> Use the point symbol (top) to draw the stations and the line symbol (second from top) to draw the line.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Point">'.__('Click on the map to add stations.<br /> You can then add names to the station by using the select tool (third from bottom).','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint LineString">'.__('Click on the map to add a line.<br /> Every click adds a new point to the line. Doubleclick to finish drawing the line.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Polygon">'.__('Click on the map to add a polygon.<br /> Every click adds a new point to the polygon. Click the first point to finish drawing the polygon.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Circle">'.__('Click on the map to add a circle.<br /> The first click sets the center, the second one sets the radius.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Modify">'.__('Click on features to edit them.<br /> You can move or modify the feature (move points, add points) with this tool.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Scissors">'.__('Click on features to split them into two.<br /> You can divide lines at a specific point or divide polygons at a specific line.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Select">'.__('Use the tool to select features.<br /> Select a feature to add a name. With the delete tool (second from bottom) you can delete a selected feature.','my-transit-lines').'</span>';
+			$output .= '<span class="mtl-tool-hint Navigate">'.__('Use the selected tool to navigate the map.<br /> With this tool, no modification of the objects is possible.','my-transit-lines').'</span>';
+			$output .= '</p>'."\r\n";
+
+			$output .= '<p class="alignleft"><label for="mtl-import-geojson"><strong>'.__('Import GeoJSON file','my-transit-lines').'</strong><br>
+						<input type="file" name="mtl-import-geojson" id="mtl-import-geojson" accept=".geojson,.json" multiple="true">
+						<script type="text/javascript"> document.querySelector("#mtl-import-geojson").addEventListener("change", function() { importJSONFiles(document.querySelector("#mtl-import-geojson")); }); </script>
+						</label>
+						</p>
+						<p style="text-align:left"><small>'.$import_hints.'</small></p>';
+			
+			// hidden input field to save features
+			$output .= '<input type="hidden" id="mtl-features" value="'.esc_html($mtl_features).'" name="mtl-features" />'."\r\n";
+			
+			// hidden input field for station count
+			$mtl_count_stations = '';
+			if($editId && !$err) $mtl_count_stations = get_post_meta($editId,'mtl-count-stations',true);
+			elseif($err && $_POST['mtl-count-stations']) $mtl_count_stations = $_POST['mtl-count-stations'];
+			$output .= '<input type="hidden" id="mtl-count-stations" value="'.esc_html($mtl_count_stations).'"  name="mtl-count-stations" />'."\r\n";
+			
+			// hidden input field for line length
+			$mtl_line_length = '';
+			if($editId && !$err) $mtl_line_length = get_post_meta($editId,'mtl-line-length',true);
+			elseif($err && $_POST['mtl-line-length']) $mtl_line_length = $_POST['mtl-line-length'];	
+			$output .= '<input type="hidden" id="mtl-line-length" value="'.esc_html($mtl_line_length).'"  name="mtl-line-length" />'."\r\n";
+
+			// hidden input field for tags
+			$mtl_tags = '';
+			if($editId && !$err) {
+				$posttags = get_the_tags($editId);
+				if ($posttags) {
+					foreach($posttags as $tag) {
+						$mtl_tags .= $tag->name . ','; 
 					}
 				}
+			}
+			elseif($err && $_POST['mtl-tags']) $mtl_tags = $_POST['mtl-tags'];
+			$output .= '<input type="hidden" id="mtl-tags" value="'.esc_html($mtl_tags).'" name="mtl-tags" />'."\r\n";
 
-				$output .= '</span></span></p>'."\r\n";
-				$output .= '<p class="alignleft no-bottom-margin"><strong>'.__('Please draw the line and/or the stations into the map','my-transit-lines').'</strong></p>'."\r\n";
-				$output .= '<p class="alignleft no-bottom-margin symbol-texts">'.__('Hints for the usage of the respective tool are shown below the map.','my-transit-lines').'</p>'."\r\n";
-				$output .= the_map_output();
-				$output .= mtl_localize_script(true);
-				wp_enqueue_script('mtl-proposal-form', get_template_directory_uri().'/modules/mtl-proposal-form/mtl-proposal-form.js', array('my-transit-lines'), wp_get_theme()->version, true);
-				$output .= '<p class="alignleft"><strong>'.__('Tool usage hints','my-transit-lines').'</strong>: ';
-				$output .= '<span class="mtl-tool-hint none">'.__('Please use the tools at the top left corner of the map.<br /> Use the point symbol (top) to draw the stations and the line symbol (second from top) to draw the line.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Point">'.__('Click on the map to add stations.<br /> You can then add names to the station by using the select tool (third from bottom).','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint LineString">'.__('Click on the map to add a line.<br /> Every click adds a new point to the line. Doubleclick to finish drawing the line.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Polygon">'.__('Click on the map to add a polygon.<br /> Every click adds a new point to the polygon. Click the first point to finish drawing the polygon.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Circle">'.__('Click on the map to add a circle.<br /> The first click sets the center, the second one sets the radius.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Modify">'.__('Click on features to edit them.<br /> You can move or modify the feature (move points, add points) with this tool.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Scissors">'.__('Click on features to split them into two.<br /> You can divide lines at a specific point or divide polygons at a specific line.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Select">'.__('Use the tool to select features.<br /> Select a feature to add a name. With the delete tool (second from bottom) you can delete a selected feature.','my-transit-lines').'</span>';
-				$output .= '<span class="mtl-tool-hint Navigate">'.__('Use the selected tool to navigate the map.<br /> With this tool, no modification of the objects is possible.','my-transit-lines').'</span>';
-				$output .= '</p>'."\r\n";
-
-				$output .= '<p class="alignleft"><label for="mtl-import-geojson"><strong>'.__('Import GeoJSON file','my-transit-lines').'</strong><br>
-							<input type="file" name="mtl-import-geojson" id="mtl-import-geojson" accept=".geojson,.json" multiple="true">
-							<script type="text/javascript"> document.querySelector("#mtl-import-geojson").addEventListener("change", function() { importJSONFiles(document.querySelector("#mtl-import-geojson")); }); </script>
-							</label>
-							</p>
-							<p style="text-align:left"><small>'.$import_hints.'</small></p>';
-			
-				// hidden input field to save features
-				$output .= '<input type="hidden" id="mtl-features" value="'.esc_html($mtl_features).'" name="mtl-features" />'."\r\n";
-			
-				// hidden input field for station count
-				$mtl_count_stations = '';
-				if($editId && !$err) $mtl_count_stations = get_post_meta($editId,'mtl-count-stations',true);
-				elseif($err && $_POST['mtl-count-stations']) $mtl_count_stations = $_POST['mtl-count-stations'];
-				$output .= '<input type="hidden" id="mtl-count-stations" value="'.esc_html($mtl_count_stations).'"  name="mtl-count-stations" />'."\r\n";
-				
-				// hidden input field for line length
-				$mtl_line_length = '';
-				if($editId && !$err) $mtl_line_length = get_post_meta($editId,'mtl-line-length',true);
-				elseif($err && $_POST['mtl-line-length']) $mtl_line_length = $_POST['mtl-line-length'];	
-				$output .= '<input type="hidden" id="mtl-line-length" value="'.esc_html($mtl_line_length).'"  name="mtl-line-length" />'."\r\n";
-
-				// hidden input field for tags
-				$mtl_tags = '';
-				if($editId && !$err) {
-					$posttags = get_the_tags($editId);
-					if ($posttags) {
-						foreach($posttags as $tag) {
-							$mtl_tags .= $tag->name . ','; 
-						}
-					}
-				}
-				elseif($err && $_POST['mtl-tags']) $mtl_tags = $_POST['mtl-tags'];
-				$output .= '<input type="hidden" id="mtl-tags" value="'.esc_html($mtl_tags).'" name="mtl-tags" />'."\r\n";
-
-				// hidden input field for costs
-				$mtl_costs = '0';
-				if($editId && !$err) $mtl_costs = get_post_meta($editId,'mtl-costs',true);
-				elseif($err && $_POST['mtl-costs']) $mtl_costs = $_POST['mtl-costs'];
-				$output .= '<input type="hidden" id="mtl-costs" value="'.esc_html($mtl_costs).'" name="mtl-costs" />'."\r\n";
-			} // end if $postType == 'mtlproposal'
+			// hidden input field for costs
+			$mtl_costs = '0';
+			if($editId && !$err) $mtl_costs = get_post_meta($editId,'mtl-costs',true);
+			elseif($err && $_POST['mtl-costs']) $mtl_costs = $_POST['mtl-costs'];
+			$output .= '<input type="hidden" id="mtl-costs" value="'.esc_html($mtl_costs).'" name="mtl-costs" />'."\r\n";
 			
 			// continue form: description textbox, filled with text from post variable, if existing
 			$current_description = '';
-			$output .= '<p class="alignleft"><label for="description"><strong>'.$mtl_string['form-description'][$postType].'</strong></label>'."\r\n";
+			$output .= '<p class="alignleft"><label for="description"><strong>'.$mtl_string['form-description'].'</strong></label>'."\r\n";
 			if($err && $_POST['description']) $current_description = $_POST['description'];
 			elseif($editId && !$err) $current_description = get_post($editId)->post_content;
 			$settings = array( 'media_buttons' => false,  'textarea_name' => 'description','teeny'=>true);
@@ -377,7 +368,7 @@ function mtl_proposal_form_output( $atts ){
 			$not_published = in_array($edit_post->post_status, ['draft', 'pending'], true);
 			if($not_published) $submit_editType = 'add';
 			
-			$output .= '<p id="submit-box">&#160;<br />'.(!$editId || $edit_post->post_status === 'draft' ? '<input type="submit" class="save-only" value="'.$mtl_string['form-submit-save-only'][$postType].'" tabindex="6" id="submit-save-only" name="submit-save-only" /> ' : '').'<input type="submit" value="'.$mtl_string['form-submit'][$postType][$submit_editType].'" tabindex="6" id="submit" name="submit" /></p>'."\r\n";
+			$output .= '<p id="submit-box">&#160;<br />'.(!$editId || $edit_post->post_status === 'draft' ? '<input type="submit" class="save-only" value="'.$mtl_string['form-submit-save-only'].'" tabindex="6" id="submit-save-only" name="submit-save-only" /> ' : '').'<input type="submit" value="'.$mtl_string['form-submit'][$submit_editType].'" tabindex="6" id="submit" name="submit" /></p>'."\r\n";
 			if($editId && $not_published) $output .= '<p><input type="submit" class="delete-draft" value="'.esc_html__('Delete this draft','my-transit-lines').'" tabindex="7" id="delete-draft" name="delete-draft" /></p>'."\r\n";
 			if($editType=='update') $output .= '<a href="'.get_permalink($editId).'">'.__('Cancel update','my-transit-lines').'</a>';
 			$output .= '<input type="hidden" name="action" value="post" />'."\r\n";
@@ -387,11 +378,11 @@ function mtl_proposal_form_output( $atts ){
 				wp_nonce_field( 'new-post' );
 			$output .= '</form>'."\r\n";
 		}
-		else $output .= '<a href="'.$addpost_page_link.'">'.$mtl_string['add-new'][$postType].'</a>'."\r\n";
+		else $output .= '<a href="'.$addpost_page_link.'">'.$mtl_string['add-new'].'</a>'."\r\n";
 		
 		$output .= '</div>'."\r\n";
 		$output .= '<br>';
-		if(isset($editId) && $editId) $output .= '<script type="text/javascript"> setTitle("'.$mtl_string['edit-text'][$postType].'"); </script>';
+		if(isset($editId) && $editId) $output .= '<script type="text/javascript"> setTitle("'.$mtl_string['edit-text'].'"); </script>';
 		
 		return $output;
 	}
@@ -536,7 +527,7 @@ function get_publish_query() {
  */
 function get_editId() {
 	// only if form allowed
-	if(is_form_allowed() && !isset($_POST['delete-draft']) && !isset($_POST['really-delete-draft']) && is_user_author())
+	if(is_form_allowed() && !isset($_POST['delete-draft']) && !isset($_POST['really-delete-draft']) && is_user_author() && is_mtlproposal())
 		return get_id();
 
 	return '';
@@ -552,10 +543,21 @@ function is_user_author() {
 		return false;
 
 	$get_id = get_id();
-	$current_post = get_post($get_id);
-	$current_user = wp_get_current_user();
-	$author_id	  = $current_post->post_author;
-	return ($author_id > 0 && $author_id == $current_user->ID);
+	$author_id = get_post($get_id)->post_author;
+	return ($author_id > 0 && $author_id == get_current_user_id());
+}
+
+/**
+ * Returns true iff the edited post is an mtlproposal
+ *
+ * @return boolean
+ */
+function is_mtlproposal() {
+	if (!is_edit())
+		return false;
+
+	$type = get_post(get_id())->post_type;
+	return ($type == 'mtlproposal');
 }
 
 /**
@@ -596,7 +598,7 @@ function get_id() {
  * @return boolean
  */
 function is_form_allowed() {
-	return is_user_logged_in() && (is_edit() || get_more_drafts_allowed());
+	return is_user_logged_in() && get_more_drafts_allowed();
 }
 
 /**
