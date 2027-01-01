@@ -13,9 +13,13 @@
  * shortcode [mtl-tag-adding]
  */
 function mtl_tag_adding_output() {
+	global $authordata;
+	if ( !current_user_can('administrator') || !$authordata || !$authordata->has_cap('administrator') )
+		return '';
+
 	$mtl_options3 = get_option('mtl-option-name3');
 
-	if (current_user_can('administrator') && isset($_POST['mtl-id']) && isset($_POST['tags']) && get_post_type($_POST['mtl-id']) == 'mtlproposal' && !get_the_tags($_POST['mtl-id'])) {
+	if (isset($_POST['mtl-id']) && isset($_POST['tags']) && get_post_type($_POST['mtl-id']) == 'mtlproposal' && !get_the_tags($_POST['mtl-id'])) {
 
 		wp_add_post_tags($_POST['mtl-id'], $_POST['tags']);
 	}
@@ -71,6 +75,10 @@ add_shortcode( 'mtl-tag-adding', 'mtl_tag_adding_output' );
  * shortcode [mtl-remove-meta]
  */
 function mtl_update_old_proposals_serverside() {
+	global $authordata;
+	if ( !current_user_can('administrator') || !$authordata || !$authordata->has_cap('administrator') )
+		return '';
+
 	$count = 0;
 
 	$count += mtl_modify_meta_key('mtlproposal', 1000, 'mtl-under-construction', 'mtl_under_construction_deletion_callback');
@@ -135,7 +143,11 @@ function mtl_modify_meta_key($post_type, $max_num, $key, $callback = null) {
  * shortcode [mtl-remove-wkt]
  */
 function mtl_remove_WKT_output() {
-	if (current_user_can('administrator') && isset($_POST['mtl-id']) && isset($_POST['mtl-features']) && get_post_type($_POST['mtl-id']) == 'mtlproposal' && !get_post_meta($_POST['mtl-id'], 'mtl-features')) {
+	global $authordata;
+	if ( !current_user_can('administrator') || !$authordata || !$authordata->has_cap('administrator') )
+		return '';
+
+	if (isset($_POST['mtl-id']) && isset($_POST['mtl-features']) && get_post_type($_POST['mtl-id']) == 'mtlproposal' && !get_post_meta($_POST['mtl-id'], 'mtl-features')) {
 		update_post_meta($_POST['mtl-id'], 'mtl-features', $_POST['mtl-features']);
 
 		delete_post_meta($_POST['mtl-id'], 'mtl-feature-data');
@@ -187,9 +199,9 @@ add_shortcode( 'mtl-remove-wkt', 'mtl_remove_WKT_output' );
  * shortcode [mtl-update-links]
  */
 function mtl_update_links_output($atts) {
-	if (!current_user_can('administrator')) {
-		return "";
-	}
+	global $authordata;
+	if ( !current_user_can('administrator') || !$authordata || !$authordata->has_cap('administrator') )
+		return '';
 
 	extract( shortcode_atts( [
 		'add_https' => true,
