@@ -41,7 +41,7 @@ function mtl_proposal_map($content) {
 		__('Description of this proposal','my-transit-lines').
 	'</h2>
 	<div id="mtl-content" data-mtl-replace-with="#mtl-content">'.
-		$content.
+		str_replace(['[', ']'], ['&#91;', '&#93;'], $content).
 	'</div>';
 
 	$output2 = mtl_show_metadata_output(array(
