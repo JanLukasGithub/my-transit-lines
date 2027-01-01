@@ -12,8 +12,6 @@
  * shortcode [mtl-sorting-phase-form]
  */
 function mtl_sorting_phase_form_output( $atts ) {
-	global $post;
-
 	$atts = shortcode_atts( [
 		'name_placeholder' => '',
 		'email_placeholder' => '',
@@ -32,19 +30,19 @@ function mtl_sorting_phase_form_output( $atts ) {
 		'admin_email' => get_option( 'admin_url' ),
 	], $atts );
 
-	$get_atts = shortcode_atts( [
+	$get_atts = array_map('esc_html', shortcode_atts( [
 		'submit_proposal' => '',
-	], $_GET );
+	], $_GET ));
 
 	$post_atts = shortcode_atts( [
 		'submitter' => [],
 		'proposal' => [],
 	], $_POST );
-	$post_atts['submitter'] = shortcode_atts( [
+	$post_atts['submitter'] = array_map('esc_html', shortcode_atts( [
 		'name' => '',
 		'email' => '',
-	], $post_atts['submitter'] );
-	$post_atts['proposal'] = shortcode_atts( [
+	], $post_atts['submitter'] ));
+	$post_atts['proposal'] = array_map('esc_html', shortcode_atts( [
 		'title' => '',
 		'url' => '',
 		'id' => '',
@@ -55,7 +53,7 @@ function mtl_sorting_phase_form_output( $atts ) {
 		'profits' => '',
 		'troubles' => '',
 		'alternatives' => '',
-	], $post_atts['proposal'] );
+	], $post_atts['proposal'] ));
 
 	$prepend = '';
 	if ($_POST) {
@@ -93,7 +91,7 @@ function mtl_sorting_phase_form_output( $atts ) {
 			<label>'.
 				__('Your email address (for questions and feedback)', 'my-transit-lines').
 				'<br>
-				<input type="email" name="submitter[email]" size=40 placeholder="'. $atts['email_placeholder'] .'"'. (($user && $user->exists()) ? ' readonly value="'. $user->user_email .'"' : ' required value="'. $post_atts['submitter']['name'] .'"') .'>
+				<input type="email" name="submitter[email]" size=40 placeholder="'. $atts['email_placeholder'] .'"'. (($user && $user->exists()) ? ' readonly value="'. $user->user_email .'"' : ' required value="'. $post_atts['submitter']['email'] .'"') .'>
 			</label>
 		</p>
 		<p>
@@ -202,7 +200,6 @@ function mtl_sorting_phase_form_post( $atts, $post_atts ) {
 		$err[] = 'login';
 	}
 
-	global $post;
 	if ( !isset( $_POST['proposal'] ) || !isset( $_POST['proposal']['id'] ) )  {
 		$err[] = 'proposal';
 	} else {

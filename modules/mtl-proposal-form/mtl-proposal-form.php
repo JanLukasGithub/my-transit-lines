@@ -76,7 +76,9 @@ function mtl_proposal_form_output( $atts ){
 		$status = 'draft';
 		if( 'POST' == $_SERVER['REQUEST_METHOD'] && !empty( $action )) {
 			if (!isset($_POST['title']) || strlen(trim($_POST['title'])) < 3) $err['title'] = true;
-			if (!isset($_POST['cat'])) $err['cat'] = true;
+			if ( !isset($_POST['cat']) || !in_array( intval($_POST['cat']), array_map( function ($cat) {return $cat->cat_ID;}, get_active_categories() ) ) ) {
+				$err['cat'] = true;
+			}
 
 			if (isset($_POST['description'])) {
 				$url = parse_url( get_site_url(), PHP_URL_HOST );
@@ -120,7 +122,7 @@ function mtl_proposal_form_output( $atts ){
 					'ID' => $editId,
 					'post_title'	=> esc_html(addslashes($_POST['title'])),
 					'post_content'	=> $post_content,
-					'post_category'	=> array($_POST['cat']),
+					'post_category'	=> array(intval($_POST['cat'])),
 					'post_status'	=> $status,
 					'post_type'		=> $this_posttype,
 				);
@@ -224,7 +226,7 @@ function mtl_proposal_form_output( $atts ){
 			
 			// input field title with value set to title from post variables, if existing
 			$currentTitle = '';
-			if(isset($_POST['title']) && $err) $currentTitle = $_POST['title'];
+			if(isset($_POST['title']) && $err) $currentTitle = esc_html($_POST['title']);
 			elseif($editId && get_the_title($editId) && !$err) $currentTitle = get_the_title($editId); 
 			$output .= '<input type="text" id="title" value="'.($currentTitle ? $currentTitle : '').'" name="title" /></label></p>'."\r\n";
 		
@@ -238,7 +240,7 @@ function mtl_proposal_form_output( $atts ){
 			}
 			elseif($err && $_POST['mtl-features']) {
 				$mtl_features = $_POST['mtl-features'];
-				$proposal_data = '{features:"'.esc_html($mtl_features).'",category:"'.$_POST['cat'].'",id:0}';
+				$proposal_data = '{features:"'.esc_html($mtl_features).'",category:"'.intval($_POST['cat']).'",id:0}';
 			}
 
 

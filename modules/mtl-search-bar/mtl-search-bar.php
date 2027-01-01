@@ -335,7 +335,7 @@ function get_query_users() {
  */
 function get_search_term() {
     if(isset($_GET['search']))
-        return $_GET['search'];
+        return esc_html($_GET['search']);
 	
 		return '';
 }
